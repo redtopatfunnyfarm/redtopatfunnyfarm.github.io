@@ -313,6 +313,27 @@ function escapeHtml(text) {
 }
 
 const SHOP_OPEN = window.FF_SHOP_OPEN !== false;
+const INVENTORY_STRICT = window.FF_INVENTORY_STRICT !== false;
+
+// Renders just the price/button/sold-out area of a card. Used at initial
+// render AND re-run whenever the live inventory feed refreshes, so it
+// never touches the rest of the card (image, title, blurb).
+function renderBuyArea(product) {
+  if (!SHOP_OPEN) {
+    return `<p class="coming-soon-chip">Coming after harvest 🍯</p>`;
+  }
+
+  if (INVENTORY_STRICT && window.FFInventory && !window.FFInventory.neverLoaded) {
+    const stock = window.FFInventory.lookup(product.inventoryName || product.name);
+    const qty = stock ? stock.quantity : 0;
+    if (!stock || !qty || qty <= 0) {
+      return `<p class="sold-out-chip">Sold Out</p>`;
+    }
+  }
+
+  return `<p class="shop-price">$${product.price.toFixed(2)}</p>
+    <button type="button" data-add-to-cart="${product.id}">Add to cart</button>`;
+}
 
 function renderCatalog() {
   const root = document.getElementById("shop-catalog");
@@ -320,26 +341,37 @@ function renderCatalog() {
     return;
   }
 
-  const buyBlock = (product) => SHOP_OPEN
-    ? `<p class="shop-price">$${product.price.toFixed(2)}</p>
-       <button type="button" data-add-to-cart="${product.id}">Add to cart</button>`
-    : `<p class="coming-soon-chip">Coming after harvest 🍯</p>`;
-
   root.innerHTML = CATALOG.map((section) => `
     <h3 class="shop-category-title">${escapeHtml(section.category)}</h3>
     ${section.note ? `<p class="shop-category-lead">${escapeHtml(section.note)}</p>` : ""}
     <div class="product-grid shop-grid">
       ${section.products.map((product) => `
-        <article class="product-card">
+        <article class="product-card" data-product-id="${product.id}">
           <img class="shop-product-image" src="${product.image}" alt="${escapeHtml(product.name)}" loading="lazy" role="button" tabindex="0" data-product-id="${product.id}" data-price="${product.price.toFixed(2)}" data-name="${escapeHtml(product.name)}" />
           <h3>${escapeHtml(product.title)}</h3>
           <p>${escapeHtml(product.blurb)}</p>
-          ${buyBlock(product)}
+          <div class="shop-buy-area">${renderBuyArea(product)}</div>
         </article>
       `).join("")}
     </div>
     ${section.footer && SHOP_OPEN ? `<p class="shop-category-note">${section.footer}</p>` : ""}
   `).join("");
+}
+
+// Re-renders only the buy area of every card, using the latest inventory
+// snapshot. Add-to-cart clicks are handled by delegation (see bindEvents),
+// so swapping this HTML never loses an event listener.
+function updateAvailability() {
+  if (!SHOP_OPEN) {
+    return;
+  }
+  document.querySelectorAll(".product-card[data-product-id]").forEach((card) => {
+    const product = PRODUCTS[card.dataset.productId];
+    const buyArea = card.querySelector(".shop-buy-area");
+    if (product && buyArea) {
+      buyArea.innerHTML = renderBuyArea(product);
+    }
+  });
 }
 
 let lastFocusedImage = null;
@@ -489,16 +521,34 @@ function closeCart() {
   }, 220);
 }
 
+function isSoldOut(productId) {
+  if (!INVENTORY_STRICT || !window.FFInventory || window.FFInventory.neverLoaded) {
+    return false;
+  }
+  const product = PRODUCTS[productId];
+  if (!product) {
+    return false;
+  }
+  const stock = window.FFInventory.lookup(product.inventoryName || product.name);
+  const qty = stock ? stock.quantity : 0;
+  return !stock || !qty || qty <= 0;
+}
+
 function openImageModal({ src, alt, productId, price }) {
   const overlay = document.getElementById("image-modal-overlay");
   const modal = document.getElementById("image-modal");
   const modalImg = document.getElementById("image-modal-img");
   const modalPrice = document.getElementById("image-modal-price");
+  const soldOut = SHOP_OPEN && isSoldOut(productId);
 
   modalImg.src = src;
   modalImg.alt = alt;
-  modalPrice.textContent = SHOP_OPEN ? `$${Number(price).toFixed(2)}` : "Coming after harvest 🍯";
-  document.getElementById("image-modal-add").hidden = !SHOP_OPEN;
+  modalPrice.textContent = !SHOP_OPEN
+    ? "Coming after harvest 🍯"
+    : soldOut
+      ? "Sold Out"
+      : `$${Number(price).toFixed(2)}`;
+  document.getElementById("image-modal-add").hidden = !SHOP_OPEN || soldOut;
 
   modalState = {
     productId,
@@ -533,14 +583,19 @@ function closeImageModal() {
 }
 
 function bindEvents() {
-  document.querySelectorAll("[data-add-to-cart]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const added = addToCart(button.dataset.addToCart);
+  // Delegated so buy areas swapped in by updateAvailability() (live stock
+  // refresh) keep working without re-binding a listener per button.
+  document.getElementById("shop-catalog").addEventListener("click", (event) => {
+    const addButton = event.target.closest("[data-add-to-cart]");
+    if (addButton) {
+      const added = addToCart(addButton.dataset.addToCart);
       if (added) {
         openCart();
       }
-    });
+    }
   });
+
+  document.addEventListener("ff-inventory-updated", updateAvailability);
 
   document.querySelectorAll(".shop-product-image[role='button']").forEach((image) => {
     const openFromImage = () => {

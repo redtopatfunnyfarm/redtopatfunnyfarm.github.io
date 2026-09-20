@@ -1076,6 +1076,19 @@ body.lightbox-open {
   text-align: center;
 }
 
+.sold-out-chip {
+  display: inline-block;
+  margin-top: auto;
+  padding: var(--space-2) var(--space-3);
+  border-radius: 999px;
+  background: rgba(120, 110, 100, 0.16);
+  border: 1px solid rgba(75, 42, 20, 0.35);
+  color: rgba(75, 42, 20, 0.75);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
 .shop-category-title {
   margin: var(--space-6) 0 var(--space-4);
   padding-bottom: var(--space-2);
