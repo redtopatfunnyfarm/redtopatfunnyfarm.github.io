@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>CURRAN LAW — 29th Birthday Video Planner</title>
+  <style>
+    :root {
+      --bg: #0c0f16;
+      --card: #151a26;
+      --card-border: #252d40;
+      --text: #f3f5fa;
+      --muted: #9aa5be;
+      --gold: #ffc425;
+      --bills-blue: #0055cc;
+      --bills-red: #e31837;
+      --padres-brown: #3e2b24;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1da851;
+      --accent: #ffc425;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #1b2236 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 120px;
+    }
+
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(12, 15, 22, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 12px 16px 10px;
+    }
+
+    .header-row {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 900;
+      font-size: 15px;
+      letter-spacing: 0.8px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .progress-text {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      max-width: 680px;
+      margin: 8px auto 0;
+      height: 6px;
+      background: #1f2636;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--bills-red), var(--gold));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 18px 14px 20px;
+    }
+
+    .hero {
+      background: linear-gradient(145deg, #1b2235, #141824);
+      border: 1px solid #2e3852;
+      border-radius: 20px;
+      padding: 22px 18px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "29";
+      position: absolute;
+      right: -8px;
+      top: -18px;
+      font-size: 120px;
+      font-weight: 900;
+      color: rgba(255, 196, 37, 0.06);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 196, 37, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(255, 196, 37, 0.35);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      line-height: 1.15;
+      font-weight: 900;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .tip-box {
+      margin-top: 14px;
+      background: rgba(37, 211, 102, 0.1);
+      border: 1px solid rgba(37, 211, 102, 0.3);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #d6fbe3;
+    }
+
+    .section-title {
+      margin: 26px 4px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .q-card.answered {
+      border-color: rgba(255, 196, 37, 0.45);
+    }
+
+    .q-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .q-num {
+      flex-shrink: 0;
+      background: #232b3e;
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      margin-top: 2px;
+    }
+
+    .q-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .q-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 3px 0 0;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 540px) {
+      .options.two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .opt-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: #1c2233;
+      color: var(--text);
+      border: 1.5px solid #2b344b;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:active {
+      transform: scale(0.99);
+    }
+
+    .opt-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #5c6887;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .opt-btn.multi .opt-dot {
+      border-radius: 5px;
+    }
+
+    .opt-btn.selected {
+      background: rgba(255, 196, 37, 0.14);
+      border-color: var(--gold);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .opt-btn.selected .opt-dot {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #111;
+    }
+
+    .input-row {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .text-input {
+      flex: 1;
+      background: #0f131d;
+      border: 1.5px solid #2b344b;
+      border-radius: 12px;
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 15px;
+      font-family: inherit;
+      resize: vertical;
+      min-height: 44px;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .mic-btn {
+      flex-shrink: 0;
+      background: #232c42;
+      border: 1.5px solid #354160;
+      color: var(--text);
+      border-radius: 12px;
+      padding: 0 13px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 44px;
+      transition: all 0.15s ease;
+    }
+
+    .mic-btn.listening {
+      background: var(--bills-red);
+      border-color: #ff6b81;
+      color: #fff;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(227, 24, 55, 0.55); }
+      50% { box-shadow: 0 0 0 8px rgba(227, 24, 55, 0); }
+    }
+
+    .mic-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: rgba(12, 15, 22, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--card-border);
+      padding: 12px 14px;
+    }
+
+    .bottom-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-wa {
+      flex: 1;
+      background: var(--whatsapp);
+      color: #072212;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-wa:active { background: var(--whatsapp-dark); }
+
+    .btn-copy {
+      background: #232b3e;
+      color: var(--text);
+      border: 1.5px solid #384463;
+      border-radius: 14px;
+      padding: 14px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .reset-link {
+      display: block;
+      text-align: center;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      background: none;
+      border: none;
+      text-decoration: underline;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f293d;
+      border: 1px solid var(--gold);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 100;
+      display: none;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sticky-header">
+    <div class="header-row">
+      <div class="brand">⚡ CURRAN LAW — 29th B-Day</div>
+      <div class="progress-text" id="progressText">0 / 24 answered</div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="wrap">
+    <div class="hero">
+      <div class="badge">Custom AI Song + Video Planner</div>
+      <h1>Curran's 29th Birthday Video</h1>
+      <p>Tap your picks below (skip anything you don't care about). Every text box has a <strong>🎙️ Speak</strong> button so you can talk instead of typing. When you're done, tap the green button at the bottom to send your answers straight back to Dan on WhatsApp!</p>
+      <div class="tip-box">
+        👕 <strong>T-Shirt Mockup:</strong> If your buddy has a picture or rough draft of the "Curran Law" shirt he's making, drop it in our WhatsApp chat too so we can match or riff off it!
+      </div>
+    </div>
+
+    <div id="formContainer"></div>
+
+    <button class="reset-link" id="resetBtn" type="button">Clear all answers & start over</button>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <button class="btn-wa" id="sendWaBtn" type="button">💬 Send Answers on WhatsApp</button>
+      <button class="btn-copy" id="copyBtn" type="button">📋 Copy</button>
+    </div>
+  </div>
+
+  <script>
+    const SECTIONS = [
+      {
+        title: "👕 1. The 'Curran Law' Theme & Shirt",
+        questions: [
+          {
+            id: "q1",
+            title: "What's the story behind 'Curran Law'?",
+            sub: "Pick the closest one or hit 🎙️ Speak to explain",
+            type: "single",
+            options: [
+              "Inside joke / catchphrase he always says",
+              "His personal rules for life & partying",
+              "Play on Murphy's Law (classic Curran chaos)",
+              "Play on the Josh Allen outlaw shirt ('Allen Law' vibe)",
+              "Tie-in to his job / he's the boss / enforces the rules",
+              "Something totally different (I'll explain below)"
+            ],
+            inputPlaceholder: "Tell me the real meaning / backstory of 'Curran Law'..."
+          },
+          {
+            id: "q2",
+            title: "Your buddy's 'Curran Law' t-shirt — can you send a pic or mockup?",
+            sub: "Even a rough sketch or screenshot helps us nail the AI art!",
+            type: "single",
+            options: [
+              "Yes — I'll drop the image in WhatsApp right now",
+              "I'll text my buddy and send it over if he has it",
+              "No mockup yet — it's just the Josh #17 shirt idea",
+              "It's the Josh shirt with Curran's face & #26 jersey",
+              "It has specific text/art on it (described below)",
+              "No pic — just create your own killer AI version!"
+            ],
+            inputPlaceholder: "Describe what the shirt looks like or what text is on it..."
+          },
+          {
+            id: "q3",
+            title: "What should Curran be doing on the AI 'Curran Law' graphic?",
+            sub: "Pick your favorite (or multiple!)",
+            type: "multi",
+            options: [
+              "Outlaw Josh Allen tee style (black & white, beer, attitude)",
+              "Holding a mini Modelito + throwing the peace sign",
+              "Rocking his #26 Senior Night jersey + Bills #17 vibes",
+              "Padres jersey at Petco Park with a cold beer",
+              "Old-West 'WANTED: CURRAN LAW' outlaw poster",
+              "Mix of multiple badass AI scenes!"
+            ],
+            inputPlaceholder: "Any specific pose, prop, or detail to include?"
+          },
+          {
+            id: "q4",
+            title: "How edgy should the humor & graphics be?",
+            type: "single",
+            options: [
+              "PG — clean & family-friendly (Mom/Erica approved)",
+              "PG-13 — cheeky, beers & jokes, no middle finger (YouTube-safe)",
+              "Full Outlaw R-rated — keep the Josh shirt attitude (WhatsApp only)",
+              "Playful roast — bust his chops a little",
+              "Pure hype — make him look like an absolute legend",
+              "Mix of hype + light roasting"
+            ],
+            inputPlaceholder: "Any lines NOT to cross (or roast topics to definitely include)?"
+          },
+          {
+            id: "q5",
+            title: "Where do you want to share or play this video?",
+            type: "multi",
+            options: [
+              "Text / WhatsApp directly to Curran & family",
+              "Unlisted YouTube link to text everyone",
+              "Public YouTube + Facebook (like Uncle Mel & Dave)",
+              "Play it on a TV at his birthday hangout",
+              "Instagram / TikTok / Reels",
+              "All of the above!"
+            ],
+            inputPlaceholder: "Any special way you're revealing it to him?"
+          },
+          {
+            id: "q6",
+            title: "What exact text/slogan should be on the 'Curran Law' artwork?",
+            type: "single",
+            options: [
+              "CURRAN LAW",
+              "CURRAN LAW — EST. 1997",
+              "CURRAN LAW #26",
+              "CURRAN LAW — NO MERCY",
+              "HAPPY 29TH — CURRAN LAW",
+              "Custom slogan (typed/spoken below)"
+            ],
+            inputPlaceholder: "Type or speak your exact slogan..."
+          }
+        ]
+      },
+      {
+        title: "🎸 2. Music Genre & Song Style",
+        questions: [
+          {
+            id: "q7",
+            title: "What music style fits Curran best?",
+            type: "single",
+            options: [
+              "Classic Rock / Outlaw Country-Rock",
+              "San Diego Pop-Punk / Skate Rock (Blink-182 vibe)",
+              "Hip-Hop / Trap Hype Anthem",
+              "90s/2000s Grunge / Alt-Rock",
+              "Upbeat Stadium Rock / Sports Anthem",
+              "Chill California Reggae-Rock (Sublime vibe)"
+            ],
+            inputPlaceholder: "Or name a specific genre / vibe..."
+          },
+          {
+            id: "q8",
+            title: "What energy & tempo should the song have?",
+            type: "single",
+            options: [
+              "High-energy party banger from second 1",
+              "Swaggy outlaw anthem (confident & badass)",
+              "Funny, upbeat bar sing-along",
+              "Chill San Diego beach & bar groove",
+              "Epic sports-hype / movie-trailer energy",
+              "Starts chill, explodes into a massive chorus"
+            ],
+            inputPlaceholder: "Any notes on the mood?"
+          },
+          {
+            id: "q9",
+            title: "What vocal style sounds best for him?",
+            type: "single",
+            options: [
+              "Gritty male rock singer",
+              "Male + female rock duet (like Dave's song)",
+              "Outlaw country-rock baritone",
+              "Energetic punk / alt-rock vocals",
+              "Rap / hip-hop hype vocals",
+              "Big stadium crowd chants ('CUR-RAN! CUR-RAN!')"
+            ],
+            inputPlaceholder: "Optional vocal note..."
+          },
+          {
+            id: "q10",
+            title: "How long should the finished video be?",
+            type: "single",
+            options: [
+              "Short & punchy (60–90 seconds)",
+              "Sweet spot (~2 minutes)",
+              "Full song (~3 minutes)",
+              "Epic 4+ minute tribute (like Dave's)",
+              "Short hype teaser + full song",
+              "Whatever fits the song & visuals best"
+            ]
+          },
+          {
+            id: "q11",
+            title: "Favorite bands, artists, or songs Curran listens to?",
+            sub: "Tap any that fit + add his real favorites below",
+            type: "multi",
+            options: [
+              "Blink-182 / Pop-Punk",
+              "Sublime / Cali Rock",
+              "AC/DC / Classic Rock",
+              "Johnny Cash / Outlaw Country",
+              "Morgan Wallen / Modern Country",
+              "Hip-Hop / Rap"
+            ],
+            inputPlaceholder: "Name 1–3 artists or songs Curran actually loves..."
+          }
+        ]
+      },
+      {
+        title: "🏈 3. Real-Life Details for the Lyrics",
+        questions: [
+          {
+            id: "q12",
+            title: "Who is the young woman in the Padres & Normal Heights bar photos?",
+            sub: "So we get her role & name right in the lyrics!",
+            type: "single",
+            options: [
+              "His girlfriend",
+              "His sister",
+              "His fiancée",
+              "Best friend",
+              "Cousin / family",
+              "Don't need to mention by name"
+            ],
+            inputPlaceholder: "What's her name (and anything fun to mention)?"
+          },
+          {
+            id: "q13",
+            title: "How do we spell & pronounce his name?",
+            type: "single",
+            options: [
+              "Curran — pronounced 'KERR-in' (rhymes with burn)",
+              "Curran — pronounced 'KURR-in' (like current)",
+              "Currans (with an S at the end)",
+              "Use his nickname too (typed below)",
+              "First + last name in the song (typed below)",
+              "Other pronunciation (explain below)"
+            ],
+            inputPlaceholder: "Drop his last name or nickname if you want it in the song..."
+          },
+          {
+            id: "q14",
+            title: "What does Curran do for work / his main hustle?",
+            type: "single",
+            options: [
+              "Sales / Finance / Business",
+              "Tech / Engineering",
+              "Trades / Construction / Hands-on",
+              "Law / Legal / Compliance",
+              "Hospitality / Bar / Restaurant",
+              "Other — I'll type or speak it below"
+            ],
+            inputPlaceholder: "What's his job or passion?"
+          },
+          {
+            id: "q15",
+            title: "Which sports teams / glory days MUST be in the song?",
+            sub: "Tap all that apply",
+            type: "multi",
+            options: [
+              "Buffalo Bills (#17 Josh Allen / Bills Mafia)",
+              "San Diego Padres (Petco Park)",
+              "New York Knicks",
+              "High School Football (#26 Senior Night 2015)",
+              "Buffalo Sabres",
+              "Fantasy Football / Sports Betting"
+            ],
+            inputPlaceholder: "What high school / position did he play as #26?"
+          },
+          {
+            id: "q16",
+            title: "His signature drinks, food & hangout spots?",
+            sub: "Tap all that apply",
+            type: "multi",
+            options: [
+              "Mini Modelitos (Modelo Especial)",
+              "Budweiser / cold domestic beers",
+              "Normal Heights dive bars (San Diego)",
+              "Petco Park baseball games",
+              "Boat days on the water with the Bills flag",
+              "Grilling / backyard hangs"
+            ],
+            inputPlaceholder: "Favorite bar, food, or drink we should name-drop?"
+          },
+          {
+            id: "q17",
+            title: "What's Curran's personality in a nutshell?",
+            sub: "Tap all that apply",
+            type: "multi",
+            options: [
+              "Life of the party",
+              "Loyal to the core",
+              "Always cracking jokes / quick wit",
+              "Fiercely competitive",
+              "Chill San Diego good-vibes guy",
+              "Old-school tough guy with a big heart"
+            ],
+            inputPlaceholder: "Anything else that screams 'Curran'?"
+          },
+          {
+            id: "q18",
+            title: "Any nicknames, catchphrases, or funny stories we MUST include?",
+            sub: "Hit 🎙️ Speak and ramble for 10–15 seconds — gold for lyrics!",
+            type: "text",
+            inputPlaceholder: "Funny stories, nicknames, San Diego vs Buffalo jokes, December birthday jokes..."
+          }
+        ]
+      },
+      {
+        title: "🎬 4. AI Images & Video Style",
+        questions: [
+          {
+            id: "q19",
+            title: "Which custom AI images of Curran should we create?",
+            sub: "Tap as many as you want!",
+            type: "multi",
+            options: [
+              "The 'Curran Law' vintage black-and-white outlaw tee graphic",
+              "Curran on the Petco Park / Highmark Stadium Jumbotron",
+              "His #26 Senior Night football card coming to life under stadium lights",
+              "Old-West 'WANTED: CURRAN LAW' saloon poster",
+              "Curran running out of the Buffalo Bills tunnel in #26",
+              "Curran captaining a boat parade with Modelitos & Bills flags"
+            ],
+            inputPlaceholder: "Any other wild AI image ideas you want to see?"
+          },
+          {
+            id: "q20",
+            title: "How should the video visuals move?",
+            type: "single",
+            options: [
+              "AI-animated video clips + real photos (cinematic!)",
+              "Classic photo slideshow with custom frames (like Mel & Dave)",
+              "Heavy on custom AI 'Curran Law' artwork + his 7 real photos",
+              "Trading-card / comic-book sports highlight style",
+              "Fast music-video cuts synced to the beat",
+              "Dealer's choice — make it look awesome!"
+            ]
+          },
+          {
+            id: "q21",
+            title: "Are more photos coming, or rolling with the 7 you sent?",
+            type: "single",
+            options: [
+              "Sending more photos in WhatsApp right now!",
+              "I'll ask Erica for a few more (kid pics, etc.)",
+              "Maybe 2–3 more later",
+              "Roll with the 7 I sent + AI-generated scenes!",
+              "I have a short video clip I can send too",
+              "Start with these 7 and we can add more if needed"
+            ]
+          },
+          {
+            id: "q22",
+            title: "Who should the birthday sign-off be from at the end?",
+            type: "single",
+            options: [
+              "Tim & Erica",
+              "Erica, Tim & the whole family",
+              "Tim, Erica & Uncle Dan",
+              "The San Diego & Buffalo crew",
+              "Just 'Happy 29th Birthday, Curran!'",
+              "Custom sign-off (typed below)"
+            ],
+            inputPlaceholder: "Exact names/message for the ending card..."
+          }
+        ]
+      },
+      {
+        title: "⏰ 5. Timing & Final Ideas",
+        questions: [
+          {
+            id: "q23",
+            title: "When do you need this?",
+            type: "single",
+            options: [
+              "Tonight for his birthday!",
+              "Tomorrow (Christmas Eve)",
+              "Christmas Day",
+              "This weekend",
+              "Need the 'Curran Law' graphic tonight, video soon",
+              "No rush — whenever it's dialed in"
+            ]
+          },
+          {
+            id: "q24",
+            title: "Anything else? Wild ideas, shoutouts, or details!",
+            sub: "Tap 🎙️ Speak to dictate anything we missed",
+            type: "text",
+            inputPlaceholder: "Drop any last thoughts, shoutouts, or 'Curran Law' ideas here..."
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "curran_law_planner_v1";
+    let state = {};
+    try {
+      state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch (e) {
+      state = {};
+    }
+
+    const allQuestions = SECTIONS.flatMap(s => s.questions);
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      updateProgress();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2600);
+    }
+
+    function isAnswered(q) {
+      const st = state[q.id];
+      if (!st) return false;
+      const hasSel = Array.isArray(st.selected) && st.selected.length > 0;
+      const hasTxt = typeof st.text === "string" && st.text.trim().length > 0;
+      return hasSel || hasTxt;
+    }
+
+    function updateProgress() {
+      let count = 0;
+      allQuestions.forEach(q => {
+        const card = document.getElementById("card_" + q.id);
+        const ans = isAnswered(q);
+        if (ans) count++;
+        if (card) card.classList.toggle("answered", ans);
+      });
+      const total = allQuestions.length;
+      document.getElementById("progressText").textContent = `${count} / ${total} answered`;
+      document.getElementById("progressFill").style.width = `${Math.round((count / total) * 100)}%`;
+    }
+
+    function setupVoice(btn, inputEl, qid) {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        btn.addEventListener("click", () => {
+          inputEl.focus();
+          showToast("Tip: Tap the 🎙️ mic on your phone keyboard to dictate!");
+        });
+        return;
+      }
+
+      let rec = null;
+      let active = false;
+
+      btn.addEventListener("click", () => {
+        if (active && rec) {
+          rec.stop();
+          return;
+        }
+        try {
+          rec = new SpeechRec();
+          rec.lang = "en-US";
+          rec.interimResults = false;
+          rec.continuous = false;
+
+          rec.onstart = () => {
+            active = true;
+            btn.classList.add("listening");
+            btn.textContent = "⏹ Stop";
+            showToast("Listening... speak now!");
+          };
+
+          rec.onresult = (event) => {
+            const transcript = Array.from(event.results)
+              .map(r => r[0].transcript)
+              .join(" ")
+              .trim();
+            if (transcript) {
+              inputEl.value = inputEl.value ? (inputEl.value.trim() + " " + transcript) : transcript;
+              if (!state[qid]) state[qid] = { selected: [], text: "" };
+              state[qid].text = inputEl.value;
+              saveState();
+            }
+          };
+
+          rec.onerror = () => {
+            showToast("Use your phone keyboard 🎙️ mic if browser mic is blocked.");
+          };
+
+          rec.onend = () => {
+            active = false;
+            btn.classList.remove("listening");
+            btn.textContent = "🎙️ Speak";
+          };
+
+          rec.start();
+        } catch (err) {
+          inputEl.focus();
+          showToast("Tap the 🎙️ mic on your phone keyboard to dictate!");
+        }
+      });
+    }
+
+    function render() {
+      const container = document.getElementById("formContainer");
+      container.innerHTML = "";
+      let qIndex = 0;
+
+      SECTIONS.forEach(sec => {
+        const secEl = document.createElement("div");
+        secEl.className = "section-title";
+        secEl.textContent = sec.title;
+        container.appendChild(secEl);
+
+        sec.questions.forEach(q => {
+          qIndex++;
+          if (!state[q.id]) state[q.id] = { selected: [], text: "" };
+
+          const card = document.createElement("div");
+          card.className = "q-card";
+          card.id = "card_" + q.id;
+
+          const head = document.createElement("div");
+          head.className = "q-head";
+          head.innerHTML = `
+            <span class="q-num">Q${qIndex}</span>
+            <div>
+              <h2 class="q-title">${q.title}</h2>
+              ${q.sub ? `<p class="q-sub">${q.sub}</p>` : ""}
+            </div>
+          `;
+          card.appendChild(head);
+
+          if (q.options && q.options.length) {
+            const optWrap = document.createElement("div");
+            optWrap.className = "options two-col";
+
+            q.options.forEach(opt => {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              const isMulti = q.type === "multi";
+              const isSel = state[q.id].selected.includes(opt);
+              btn.className = `opt-btn ${isMulti ? "multi" : ""} ${isSel ? "selected" : ""}`;
+              btn.innerHTML = `<span class="opt-dot">${isSel ? "✓" : ""}</span><span>${opt}</span>`;
+
+              btn.addEventListener("click", () => {
+                if (isMulti) {
+                  const idx = state[q.id].selected.indexOf(opt);
+                  if (idx >= 0) state[q.id].selected.splice(idx, 1);
+                  else state[q.id].selected.push(opt);
+                } else {
+                  if (state[q.id].selected[0] === opt) state[q.id].selected = [];
+                  else state[q.id].selected = [opt];
+                }
+                // Update button UI in this card
+                Array.from(optWrap.children).forEach((child, i) => {
+                  const val = q.options[i];
+                  const nowSel = state[q.id].selected.includes(val);
+                  child.classList.toggle("selected", nowSel);
+                  child.querySelector(".opt-dot").textContent = nowSel ? "✓" : "";
+                });
+                saveState();
+              });
+
+              optWrap.appendChild(btn);
+            });
+            card.appendChild(optWrap);
+          }
+
+          if (q.inputPlaceholder || q.type === "text") {
+            const row = document.createElement("div");
+            row.className = "input-row";
+
+            const input = document.createElement("textarea");
+            input.className = "text-input";
+            input.rows = q.type === "text" ? 3 : 1;
+            input.placeholder = q.inputPlaceholder || "Type or tap 🎙️ Speak...";
+            input.value = state[q.id].text || "";
+            input.addEventListener("input", () => {
+              state[q.id].text = input.value;
+              saveState();
+            });
+
+            const micBtn = document.createElement("button");
+            micBtn.type = "button";
+            micBtn.className = "mic-btn";
+            micBtn.textContent = "🎙️ Speak";
+            setupVoice(micBtn, input, q.id);
+
+            row.appendChild(input);
+            row.appendChild(micBtn);
+            card.appendChild(row);
+          }
+
+          container.appendChild(card);
+        });
+      });
+
+      updateProgress();
+    }
+
+    function buildSummaryText() {
+      const lines = ["🎂⚡ CURRAN LAW — 29TH BIRTHDAY ANSWERS ⚡🎂", ""];
+      let answeredCount = 0;
+
+      allQuestions.forEach((q, idx) => {
+        const st = state[q.id] || { selected: [], text: "" };
+        const parts = [];
+        if (st.selected && st.selected.length) parts.push(st.selected.join(" | "));
+        if (st.text && st.text.trim()) parts.push(`Note: ${st.text.trim()}`);
+        if (parts.length) {
+          answeredCount++;
+          lines.push(`Q${idx + 1}. ${q.title}`);
+          lines.push(`👉 ${parts.join(" — ")}`);
+          lines.push("");
+        }
+      });
+
+      if (answeredCount === 0) {
+        return null;
+      }
+      lines.push("— Sent from Curran Law Video Planner");
+      return lines.join("\n");
+    }
+
+    document.getElementById("sendWaBtn").addEventListener("click", () => {
+      const text = buildSummaryText();
+      if (!text) {
+        showToast("Tap at least a few answers first!");
+        return;
+      }
+      const url = "https://wa.me/?text=" + encodeURIComponent(text);
+      window.location.href = url;
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const text = buildSummaryText();
+      if (!text) {
+        showToast("Tap at least a few answers first!");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("✅ Copied! Paste right into Dan's WhatsApp!");
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast("✅ Copied! Paste right into Dan's WhatsApp!");
+      }
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (confirm("Clear all your answers and start over?")) {
+        state = {};
+        localStorage.removeItem(STORAGE_KEY);
+        render();
+        showToast("Cleared!");
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
