@@ -137,6 +137,18 @@
       font-size: 14.5px;
     }
 
+    .sync-banner {
+      display: none;
+      margin-top: 12px;
+      background: rgba(37, 211, 102, 0.18);
+      border: 1.5px solid var(--whatsapp);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #e9fff1;
+    }
+
     .tip-box {
       margin-top: 14px;
       background: rgba(37, 211, 102, 0.1);
@@ -428,6 +440,7 @@
       <div class="tip-box">
         👕 <strong>T-Shirt Mockup:</strong> If your buddy has a picture or rough draft of the "Curran Law" shirt he's making, drop it in our WhatsApp chat too so we can match or riff off it!
       </div>
+      <div class="sync-banner" id="syncBanner"></div>
     </div>
 
     <div id="formContainer"></div>
@@ -437,8 +450,9 @@
 
   <div class="bottom-bar">
     <div class="bottom-inner">
-      <button class="btn-wa" id="sendWaBtn" type="button">💬 Send Answers on WhatsApp</button>
-      <button class="btn-copy" id="copyBtn" type="button">📋 Copy</button>
+      <button class="btn-wa" id="submitDirectBtn" type="button">🚀 Submit Straight to Dan</button>
+      <button class="btn-copy" id="sendWaBtn" type="button">💬 WhatsApp</button>
+      <button class="btn-copy" id="copyBtn" type="button">📋</button>
     </div>
   </div>
 
@@ -1028,6 +1042,56 @@
       return lines.join("\n");
     }
 
+    const NTFY_URL = "https://ntfy.sh/curran-law-29-dsh9x7k2";
+
+    async function sendDirectToDan(isAuto = false) {
+      const text = buildSummaryText();
+      if (!text) {
+        if (!isAuto) showToast("Tap at least a few answers first!");
+        return false;
+      }
+      const btn = document.getElementById("submitDirectBtn");
+      const banner = document.getElementById("syncBanner");
+      if (!isAuto && btn) {
+        btn.disabled = true;
+        btn.textContent = "⏳ Sending to Dan...";
+      }
+      try {
+        const res = await fetch(NTFY_URL, {
+          method: "POST",
+          headers: {
+            "Title": isAuto ? "Curran Law Answers (Auto-Recovered)" : "Curran Law Answers (Submitted)",
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          body: text
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        if (banner) {
+          banner.style.display = "block";
+          banner.textContent = isAuto
+            ? "✅ Found your saved answers & sent them straight to Dan! You're all set (or edit anything below and tap Submit again)."
+            : "✅ SENT! Dan just received all your answers — you're all set!";
+        }
+        showToast("✅ Sent straight to Dan!");
+        if (!isAuto && btn) {
+          btn.disabled = false;
+          btn.textContent = "✅ Sent to Dan! (Tap to Re-Send)";
+        }
+        return true;
+      } catch (err) {
+        if (!isAuto && btn) {
+          btn.disabled = false;
+          btn.textContent = "🚀 Submit Straight to Dan";
+          showToast("Network hiccup — tap 💬 WhatsApp or 📋 Copy instead!");
+        }
+        return false;
+      }
+    }
+
+    document.getElementById("submitDirectBtn").addEventListener("click", () => {
+      sendDirectToDan(false);
+    });
+
     document.getElementById("sendWaBtn").addEventListener("click", () => {
       const text = buildSummaryText();
       if (!text) {
@@ -1068,6 +1132,11 @@
     });
 
     render();
+
+    // If Tim already answered earlier and re-opens this link, auto-recover & send immediately!
+    if (buildSummaryText()) {
+      sendDirectToDan(true);
+    }
   </script>
 </body>
 </html>
